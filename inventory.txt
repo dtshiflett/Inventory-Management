@@ -1,0 +1,12 @@
+ABC-100,Desk Lamp,24.99,3
+KEY-220,Keyboard,19.5,12
+AAA-345,Samsung Monitor,200.0,8
+BBB-222,Gel pen,3.99,30
+EEE-234,,3.99,7
+FFF-236,Post-its green,-4,7
+GGG-194,Post-its orange,2.99,-2
+GGG-134,Post-its orange,2.99,2.0
+,Post-its blue,2.99,20
+CCC-333,Trackball mouse,79.99,10
+AAA-234,Visio monitor,65.99,7
+AAA-346,Generic Monitor,49.99,4
