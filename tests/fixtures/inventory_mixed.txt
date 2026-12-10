@@ -1,0 +1,26 @@
+ABC-100,Desk Lamp,24.99,3
+KEY-220,Keyboard,19.5,12
+AAA-345,Samsung Monitor,200.0,8
+BBB-222,Gel pen,3.99,30
+CCC-333,Trackball mouse,79.99,10
+
+CCC-980,4.99,3
+AAA-234,Visio monitor,65.99,7
+AAA-346,4
+BBB-345Ballpoint pen,.99,
+TTT-907,Post-its pink,inf,4
+
+zic-598,Mechanical Keyboard,89.99,41
+frx-480,Wireless Keyboard,39.99,42
+   ,USB Keyboard,19.99,8
+,24-inch Monitor,129.99,33
+tkp-932,    ,199.99,91
+bsg-816,,-299.99,37
+qpi-272,Wireless Mouse,24.99,34
+hzx-126,Wired Mouse,12.99,46
+rlw-556,Laptop Stand,29.99,-83
+znc-258,Laptop Sleeve,inf,13
+afa-606,Laptop Backpack,nan,1
+kzx-987,USB-C Hub,39.99,inf
+fbt-279,USB-A Hub,19.99,nan
+msl-669,Docking Station,149.99,29
