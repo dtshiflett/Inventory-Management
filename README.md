@@ -1,4 +1,5 @@
 # Product Inventory Management
+![Python Inventory Management System](assets/inventory-management-thumbnail.png)
 
 A Python command-line application for managing product inventory,
 with persistent file storage, product search, input validation,
