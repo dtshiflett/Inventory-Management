@@ -1,6 +1,5 @@
 import sys
-from decimal import Decimal
-from cmath import inf, nan
+from decimal import Decimal, InvalidOperation
 
 class Product:
     """
@@ -43,10 +42,10 @@ class InventoryManagement:
         data.
     :type filename: str
     """
-    def __init__(self, filename, ouput_file=None):
+    def __init__(self, filename, output_file=None):
         self.filename = filename
-        if ouput_file is not None:
-            self.output_file = ouput_file
+        if output_file is not None:
+            self.output_file = output_file
         else:
             self.output_file = filename
         self.__products = []
@@ -57,18 +56,17 @@ class InventoryManagement:
         try:
             with open(self.filename,"r",encoding="UTF-8") as file:
                 # read each line in file and store it in a Product object
-                products = []
                 for line in file:
                     if self.verify_line(line):
                         sku,name,price,quantity = line.rstrip("\n").split(",")
                         if self.find_product(sku) is not None:
                             print(f"Error: duplicate sku ({sku}) in file, not adding line: {line}")
                             continue
-                        products.append(Product(sku,name,Decimal(price),int(quantity)))
-                self.__products = products
+                        self.__products.append(Product(sku,name,Decimal(price),int(quantity)))
         except FileNotFoundError:
             # if the file does not exist, return without doing anything
             return
+
 
     def verify_line(self,line) -> bool:
         line = line.rstrip("\n")
@@ -84,13 +82,13 @@ class InventoryManagement:
             print(f"Error: invalid name in line in file ({line})")
             return False
         try:
-            if float(price) < 0:
+            if not (Decimal(price)).is_finite() or Decimal(price) < 0:
                 print(f"Error: invalid price in line in file ({line})")
                 return False
             if int(quantity) < 0:
                 print(f"Error: invalid quantity in line in file ({line})")
                 return False
-        except (TypeError,ValueError):
+        except (TypeError,ValueError,InvalidOperation):
             print(f"Error: invalid line in file ({line})")
             return False
         return True
@@ -102,6 +100,7 @@ class InventoryManagement:
                     print(prod,file=file)
         except (FileNotFoundError, PermissionError):
             print("Error:","error writing file")
+            return
         print("Inventory successfully saved to file")
 
 
@@ -181,9 +180,9 @@ class InventoryManagement:
             print("Inventory is empty")
             return
         result_list = self.__products
-        result_list = sorted(result_list,key=lambda p: p.name.lower()
-        if name_sorted
-        else self.__products)
+        if name_sorted:
+            result_list = sorted(result_list,key=lambda p: p.name.lower())
+
         for prod in result_list:
             print(prod)
 
@@ -249,11 +248,11 @@ class InventoryManagement:
             if price.strip() == "":
                 return None,"Price can't be blank"
             price = Decimal(price)
-            if price < 0:
+            if not price.is_finite():
                 return None,"Price must be 0 or greater"
-            elif price == inf or price == nan:
+            elif price < 0:
                 return None,"Price must be a valid number"
-        except (TypeError, ValueError):
+        except (TypeError, ValueError,InvalidOperation):
             return None,"Invalid price"
         return price,""
 
@@ -265,10 +264,8 @@ class InventoryManagement:
                 return None,"Quantity can't be blank"
             quantity = int(quantity)
             if quantity < 0:
-                return None,"Quantity must be 0 or greater"
-            if quantity == inf or quantity == nan:
-                return None,"Quantity must be a valid number"
-        except (TypeError, ValueError):
+                return None,"Quantity must be a valid number 0 or greater"
+        except (TypeError, ValueError,OverflowError):
             return None,"Invalid quantity"
         return quantity,""
 
