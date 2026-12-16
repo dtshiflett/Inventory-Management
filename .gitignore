@@ -24,3 +24,5 @@ Desktop.ini
 # Temporary files and logs
 *.log
 *.tmp
+/examples/test_tmp.txt
+/inventory.zip
